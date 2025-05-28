@@ -35,8 +35,11 @@ External Partner]
 - Docker
 
 # 📞 Contact
+
 For questions or support, contact:
 
 👤 Yauri Attamimi
+
 📧 yauri@xperiencehr.com
+
 🏢 xperiencehr.com
