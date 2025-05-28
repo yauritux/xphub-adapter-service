@@ -38,8 +38,6 @@ External Partner]
 
 For questions or support, contact:
 
-👤 Yauri Attamimi
-
-📧 yauri@xperiencehr.com
-
-🏢 xperiencehr.com
+- 👤 Yauri Attamimi
+- 📧 yauri@xperiencehr.com
+- 🏢 xperiencehr.com
