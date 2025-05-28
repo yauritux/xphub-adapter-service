@@ -1,7 +1,8 @@
-🚀 XPHub Adapter Service
+# 🚀 XPHub Adapter Service
+
 The XPHub Adapter Service is a lightweight, scalable integration service that serves as a central gateway for connecting internal microservices to external business partners. Built on top of Apache Camel, it enables seamless API mediation, protocol bridging, message transformation, and more. 
 
-📌 Overview
+# 📌 Overview
 The XPHub Adapter Service provides:
 
 🔗 Protocol Bridging (REST ↔️ SOAP / JSON ↔️ XML / etc.)
@@ -12,7 +13,7 @@ The XPHub Adapter Service provides:
 🚀 Fast startup with low memory footprint via Quarkus native image.
 It is designed to be extensible and modular, allowing new integrations to be added quickly using Camel’s rich set of components and patterns.
 
-🧱 Architecture Summary
+# 🧱 Architecture Summary
 
 External Partner] 
       ↓ (HTTPS / REST)
@@ -20,12 +21,12 @@ External Partner]
       ↓ (Internal Routing / EIPs)
 [Internal Microservices / APIs / Databases / Systems]
 
-🛠️ Technologies Used
+# 🛠️ Technologies Used
 
 - Apache Camel
 - Kaoto 
 
-🧪 Local Development
+# 🧪 Local Development
 
 *Prerequisites* 
 
@@ -33,7 +34,7 @@ External Partner]
 - Maven 3.8+
 - Docker
 
-📞 Contact
+# 📞 Contact
 For questions or support, contact:
 
 👤 Yauri Attamimi
