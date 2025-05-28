@@ -1,0 +1,34 @@
+- route:
+    id: route-4100
+    from:
+      id: from-1639
+      uri: platform-http
+      parameters:
+        consumes: application/json
+        httpMethodRestrict: POST
+        path: /login
+        produces: application/json
+      steps:
+        - unmarshal:
+            json:
+              library: Jackson
+        - setBody:
+            simple: "{\"AuthFlow\": \"USER_PASSWORD_AUTH\",\"ClientId\":
+              \"6329df2cg7poqv6idg5v0jnhj\",\"AuthParameters\": {\"USERNAME\":
+              \"${body.get('username')}\",\"PASSWORD\":
+              \"${body.get('password')}\"}}"
+        - setHeader:
+            constant: application/x-amz-json-1.1
+            name: Content-Type
+        - setHeader:
+            constant: AWSCognitoIdentityProviderService.InitiateAuth
+            name: X-Amz-Target
+        - to:
+            id: to-1637
+            uri: https
+            parameters:
+              bridgeEndpoint: true
+              httpMethod: POST
+              httpUri: https://cognito-idp.eu-west-3.amazonaws.com
+              logHttpActivity: true
+        - log: ${body}
