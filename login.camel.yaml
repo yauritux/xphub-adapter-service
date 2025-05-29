@@ -12,23 +12,59 @@
         - unmarshal:
             json:
               library: Jackson
-        - setBody:
-            simple: "{\"AuthFlow\": \"USER_PASSWORD_AUTH\",\"ClientId\":
-              \"6329df2cg7poqv6idg5v0jnhj\",\"AuthParameters\": {\"USERNAME\":
-              \"${body.get('username')}\",\"PASSWORD\":
-              \"${body.get('password')}\"}}"
-        - setHeader:
-            constant: application/x-amz-json-1.1
-            name: Content-Type
-        - setHeader:
-            constant: AWSCognitoIdentityProviderService.InitiateAuth
-            name: X-Amz-Target
-        - to:
-            id: to-1637
-            uri: https
-            parameters:
-              bridgeEndpoint: true
-              httpMethod: POST
-              httpUri: https://cognito-idp.eu-west-3.amazonaws.com
-              logHttpActivity: true
-        - log: ${body}
+        - log:
+            id: log-1317
+            message: "DEBUG: Body class = ${body.class}, content = ${body}"
+        - choice:
+            id: choice-1480
+            otherwise:
+              id: otherwise-2771
+              steps:
+                - setHeader:
+                    id: setHeader-3931
+                    constant:
+                      expression: "400"
+                    name: CamelHttpResponseCode
+                - setBody:
+                    id: setBody-2834
+                    simple:
+                      expression: '{"error": "Invalid credentials"}'
+                - marshal:
+                    id: marshal-2931
+                    json: {}
+                - log:
+                    id: log-6330
+                    message: ${body}
+            when:
+              - id: when-3508
+                steps:
+                  - setBody:
+                      id: setBody-4253
+                      simple:
+                        expression: "{\"AuthFlow\": \"USER_PASSWORD_AUTH\",\"ClientId\":
+                          \"6329df2cg7poqv6idg5v0jnhj\",\"AuthParameters\":
+                          {\"USERNAME\":
+                          \"${body.get('username')}\",\"PASSWORD\":
+                          \"${body.get('password')}\"}}"
+                  - setHeader:
+                      id: setHeader-3676
+                      constant:
+                        expression: application/x-amz-json-1.1
+                      name: Content-Type
+                  - setHeader:
+                      id: setHeader-1899
+                      constant:
+                        expression: AWSCognitoIdentityProviderService.InitiateAuth
+                      name: X-Amz-Target
+                  - to:
+                      id: to-2937
+                      uri: https
+                      parameters:
+                        bridgeEndpoint: true
+                        httpUri: https://cognito-idp.eu-west-3.amazonaws.com
+                  - log:
+                      id: log-2290
+                      message: ${body}
+                simple: >
+                  ${body.containsKey('username')} &&
+                  ${body.containsKey('password')}
